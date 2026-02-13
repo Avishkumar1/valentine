@@ -1,0 +1,201 @@
+:root {
+    --primary-color: #ff4d6d;
+    --secondary-color: #ff8fa3;
+    --bg-gradient: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+    --bg-gradient-dark: linear-gradient(135deg, #1a0b12 0%, #4a0e23 100%); /* Optional Dark Mode base */
+    --text-color: #590d22;
+    --btn-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden; /* Prevent scrolling */
+    background: var(--bg-gradient);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    user-select: none;
+}
+
+/* Background Hearts */
+#background-hearts {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -50px;
+    font-size: 2rem;
+    color: rgba(255, 255, 255, 0.8);
+    animation: floatUp 15s linear infinite;
+    opacity: 0;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(360deg) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* Container */
+.container {
+    z-index: 10;
+    text-align: center;
+    padding: 20px;
+    width: 90%;
+    max-width: 600px;
+}
+
+/* Main Text */
+.main-text {
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--text-color);
+    text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.5);
+    margin-bottom: 50px;
+    line-height: 1.2;
+    animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Buttons */
+.buttons-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    height: 60px; /* Define height to constrain "Yes" button area */
+}
+
+.btn {
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.yes-btn {
+    background-color: #2ecc71;
+    color: white;
+}
+
+.yes-btn:hover {
+    background-color: #27ae60;
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(46, 204, 113, 0.6);
+}
+
+.no-btn {
+    background-color: #e74c3c;
+    color: white;
+    position: absolute; /* Allows free movement relative to container or body if moved */
+    /* Initial 'static' positioning in flex layout handled by layout, 
+       but we will switch to fixed/absolute via JS or initially render it in place.
+       Actually, let's keep it relative initially or it overlaps.
+       See JS logic. 
+    */
+    right: 20%; /* Approximation for initial placement if absolute, but let's leave it in flow first */
+    position: relative; /* Keep in flow initially */
+}
+
+/* Success State */
+.hidden {
+    display: none !important;
+}
+
+#success-box {
+    animation: zoomIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.success-text {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: #c92a2a;
+    font-family: 'Rock Salt', cursive; /* Graffiti style */
+    margin-bottom: 30px;
+    text-shadow: 3px 3px 0px #fff;
+}
+
+.dancing-gif {
+    max-width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    border: 5px solid white;
+}
+
+/* Graffiti */
+#graffiti-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+    overflow: hidden;
+}
+
+.graffiti-text {
+    position: absolute;
+    font-family: 'Rock Salt', cursive;
+    font-weight: bold;
+    color: rgba(255, 20, 147, 0.9);
+    font-size: 2rem;
+    text-shadow: 2px 2px 0px white;
+    transform: rotate(-20deg);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .main-text {
+        font-size: 2rem;
+    }
+    .btn {
+        padding: 12px 30px;
+        font-size: 1.2rem;
+    }
+    .success-text {
+        font-size: 2.5rem;
+    }
+}
